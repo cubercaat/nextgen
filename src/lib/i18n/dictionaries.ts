@@ -1,8 +1,8 @@
 const uz = {
   brand: { slogan: "Kelajaging uchun barcha imkoniyatlar — bitta platformada.", sloganEn: "One platform. Unlimited possibilities." },
   nav: {
-    overview: "Bosh sahifa", opportunities: "Imkoniyatlar", proofit: "PROOFIT", futuremap: "FUTUREMAP",
-    ideas: "IDEA FACTORY", openlab: "OPENLAB", community: "Hamjamiyat", portfolio: "Portfoliom", saved: "Saqlanganlar",
+    overview: "Bosh sahifa", opportunities: "Imkoniyatlar", proofit: "Topshiriqlar", futuremap: "Yo'l xaritasi",
+    ideas: "G'oyalar va jamoa", openlab: "Tadqiqot", community: "Hamjamiyat", portfolio: "Portfoliom", saved: "Saqlanganlar",
     messages: "Xabarlar", notifications: "Bildirishnomalar", settings: "Sozlamalar", help: "Yordam markazi",
     profile: "Profil", logout: "Chiqish", admin: "Admin panel", more: "Yana", search: "Qidiruv",
     sectionMain: "Asosiy", sectionModules: "Modullar", sectionYou: "Siz",
@@ -23,8 +23,8 @@ const uz = {
     statDiscovered: "Ko'rilgan imkoniyatlar", statSaved: "Saqlanganlar", statSkills: "Ko'nikmalar",
     statProjects: "Yakunlangan loyihalar", statRoadmap: "Yo'l xarita",
     recommended: "Siz uchun tavsiya", continueRoadmap: "Yo'l xaritangizni davom ettiring",
-    proofitActivity: "PROOFIT faolligi", ideaActivity: "IDEA FACTORY", deadlines: "Yaqinlashayotgan muddatlar",
-    weekly: "Haftalik faollik", openlab: "OPENLAB tadqiqotlari",
+    proofitActivity: "Topshiriqlar", ideaActivity: "G'oyalar va jamoa", deadlines: "Yaqinlashayotgan muddatlar",
+    weekly: "Haftalik faollik", openlab: "Tadqiqotlar",
   },
   landing: {
     navFeatures: "Imkoniyatlar", navHow: "Qanday ishlaydi", navPartners: "Hamkorlar uchun", navFaq: "Savollar",

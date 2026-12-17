@@ -9,7 +9,7 @@ const targets = ["post", "comment", "idea", "message", "user", "opportunity", "s
 export async function reportContent(input: { targetType: (typeof targets)[number]; targetId: string; reason: string; details?: string }): Promise<ActionResult> {
   const p = z.object({
     targetType: z.enum(targets), targetId: z.string().min(1).max(64),
-    reason: z.enum(["spam", "harassment", "fraud", "inappropriate", "misinformation", "other"]), details: z.string().max(1000).optional(),
+    reason: z.enum(["spam", "harassment", "fraud", "inappropriate", "misinformation", "security_disclosure", "other"]), details: z.string().max(1000).optional(),
   }).safeParse(input);
   if (!p.success) return { ok: false, error: "Sababni tanlang" };
   return withUser(async ({ supabase, userId }) => {

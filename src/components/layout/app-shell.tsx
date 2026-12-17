@@ -3,7 +3,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  LayoutGrid, Compass, Trophy, Map, Lightbulb, FlaskConical, Users, FolderKanban, Bookmark, MessageSquare, Bell,
+  LayoutGrid, Compass, Trophy, Map, Lightbulb, FlaskConical, FolderKanban, Bookmark, MessageSquare, Bell,
   Settings, LifeBuoy, LogOut, ChevronsLeft, Search, ShieldCheck, Menu, X, Globe, ChevronDown, Rss, Newspaper, UserSearch,
 } from "lucide-react";
 import { Logo, LogoMark } from "./logo";
@@ -22,6 +22,7 @@ export function AppShell({ children, profile, t, locale, unread, demo }: {
   const path = usePathname();
   const [collapsed, setCollapsed] = React.useState(false);
   const [sheet, setSheet] = React.useState(false);
+  const [moreOpen, setMoreOpen] = React.useState(false);
 
   React.useEffect(() => {
     try { setCollapsed(localStorage.getItem("ng_sidebar") === "1"); } catch { /* storage unavailable */ }
@@ -29,23 +30,28 @@ export function AppShell({ children, profile, t, locale, unread, demo }: {
   React.useEffect(() => setSheet(false), [path]);
   const toggle = () => setCollapsed((c) => { try { localStorage.setItem("ng_sidebar", c ? "0" : "1"); } catch {} return !c; });
 
-  const main: Item[] = [{ href: "/dashboard", label: t.nav.overview, icon: LayoutGrid }, { href: "/feed", label: "Lenta", icon: Rss }, { href: "/news", label: "Yangiliklar", icon: Newspaper }];
-  const modules: Item[] = [
+  // Simple, plain-language navigation: 5 core items, 3 "grow" items, the rest folded under "Ko'proq".
+  const main: Item[] = [
+    { href: "/dashboard", label: t.nav.overview, icon: LayoutGrid },
     { href: "/opportunities", label: t.nav.opportunities, icon: Compass },
-    { href: "/proofit", label: t.nav.proofit, icon: Trophy },
-    { href: "/futuremap", label: t.nav.futuremap, icon: Map },
-    { href: "/ideas", label: t.nav.ideas, icon: Lightbulb },
-    { href: "/openlab", label: t.nav.openlab, icon: FlaskConical },
-  ];
-  const you: Item[] = [
+    { href: "/feed", label: "Lenta", icon: Rss },
     { href: "/people", label: "Odamlar", icon: UserSearch },
-    { href: "/community", label: t.nav.community, icon: Users },
     { href: "/portfolio", label: t.nav.portfolio, icon: FolderKanban },
+  ];
+  const grow: Item[] = [
+    { href: "/futuremap", label: "Yo'l xaritasi", icon: Map },
+    { href: "/proofit", label: "Topshiriqlar", icon: Trophy },
+    { href: "/news", label: "Yangiliklar", icon: Newspaper },
+  ];
+  const more: Item[] = [
+    { href: "/ideas", label: "G'oyalar va jamoa", icon: Lightbulb },
+    { href: "/openlab", label: "Tadqiqot · beta", icon: FlaskConical },
     { href: "/saved", label: t.nav.saved, icon: Bookmark },
     { href: "/messages", label: t.nav.messages, icon: MessageSquare },
     { href: "/notifications", label: t.nav.notifications, icon: Bell, badge: unread },
     { href: "/settings", label: t.nav.settings, icon: Settings },
   ];
+  const you = more;
   if (profile.role === "admin" || profile.role === "moderator") you.push({ href: "/admin", label: t.nav.admin, icon: ShieldCheck });
 
   const active = (href: string) => path === href || path.startsWith(href + "/");
@@ -82,8 +88,15 @@ export function AppShell({ children, profile, t, locale, unread, demo }: {
         </div>
         <nav className="flex-1 overflow-y-auto px-3 pb-4">
           <Section title={t.nav.sectionMain} items={main} compact={collapsed} />
-          <Section title={t.nav.sectionModules} items={modules} compact={collapsed} />
-          <Section title={t.nav.sectionYou} items={you} compact={collapsed} />
+          <Section title="O'sish" items={grow} compact={collapsed} />
+          {collapsed ? <Section title="" items={more} compact /> : (
+            <div className="pt-3">
+              <button onClick={() => setMoreOpen((o) => !o)} className="flex w-full items-center justify-between px-3 pb-1.5 text-left">
+                <span className="eyebrow">Ko'proq</span><ChevronDown className={cn("h-3.5 w-3.5 text-ink-faint transition", moreOpen && "rotate-180")} />
+              </button>
+              {(moreOpen || more.some((i) => active(i.href))) && <div className="space-y-0.5">{more.map((i) => <NavLink key={i.href} item={i} />)}</div>}
+            </div>
+          )}
         </nav>
         <div className="shrink-0 space-y-0.5 border-t border-line p-3">
           <NavLink item={{ href: "/help", label: t.nav.help, icon: LifeBuoy }} compact={collapsed} />
@@ -112,7 +125,7 @@ export function AppShell({ children, profile, t, locale, unread, demo }: {
 
       {/* Mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        {[main[0], main[1], modules[0], modules[1]].map((i) => (
+        {[main[0], main[1], main[2], main[4]].map((i) => (
           <Link key={i.href} href={i.href} className={cn("flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium",
             active(i.href) ? "text-brand-700" : "text-ink-muted")}>
             <i.icon className="h-5 w-5" /><span className="max-w-[72px] truncate">{i.label}</span>
@@ -134,9 +147,9 @@ export function AppShell({ children, profile, t, locale, unread, demo }: {
               <button onClick={() => setSheet(false)} className="rounded-xl p-2 hover:bg-canvas" aria-label="Yopish"><X className="h-5 w-5" /></button>
             </div>
             <div className="grid grid-cols-1 gap-0.5">
-              <Section title={t.nav.sectionMain} items={[main[2]]} />
-              <Section title={t.nav.sectionModules} items={modules.slice(2)} />
-              <Section title={t.nav.sectionYou} items={[...you, { href: "/help", label: t.nav.help, icon: LifeBuoy }]} />
+              <Section title={t.nav.sectionMain} items={[main[3]]} />
+              <Section title="O'sish" items={grow} />
+              <Section title="Ko'proq" items={[...you, { href: "/help", label: t.nav.help, icon: LifeBuoy }]} />
             </div>
             <form action={signOut} className="mt-3 border-t border-line pt-3">
               <button className="flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium text-rose-700 hover:bg-rose-50"><LogOut className="h-[18px] w-[18px]" />{t.nav.logout}</button>

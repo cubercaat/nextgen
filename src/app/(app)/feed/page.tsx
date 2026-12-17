@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Newspaper, Star, Trophy, Users } from "lucide-react";
+import { ArrowLeft, Newspaper, ShieldCheck, Star, Trophy, Users } from "lucide-react";
 import { Avatar, Card, CardHeader, EmptyState, PageHeader } from "@/components/ui";
 import { PostCard, PostComposer } from "@/features/social/client";
 import { NewsList, PersonRow } from "@/features/social/widgets";
@@ -57,7 +57,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
                 </Link></li>))}</ol></Card>
           )}
           <Card className="p-5"><p className="flex items-center gap-2 font-semibold"><Star className="h-4 w-4 fill-amber-400 text-amber-500" />Yulduz nima?</p>
-            <p className="mt-2 text-sm text-ink-muted">Yulduz — bepul “rahmat”. Foydali post, kuchli loyiha yoki ishonchli odamga bosing. Har kim har narsaga faqat bitta yulduz beradi, o'ziga bera olmaydi. Yulduzlar ko'paygani sari darajangiz oshadi: Yangi → Faol → Ishonchli → Tajribali → Ekspert.</p></Card>
+            <p className="mt-2 text-sm text-ink-muted">Yulduz — bepul “rahmat”. Foydali post, kuchli loyiha yoki ishonchli odamga bosing. Har kim har narsaga faqat bitta yulduz beradi, o'ziga bera olmaydi. Yangi hisob 24 soatdan keyin yulduz bera oladi, kuniga ko'pi bilan 30 ta. Yulduzlar ko'paygani sari darajangiz oshadi: Yangi → Faol → Ishonchli → Tajribali → Ekspert.</p></Card>
+          <Card className="p-5"><p className="flex items-center gap-2 font-semibold"><ShieldCheck className="h-4 w-4 text-brand-700" />Lenta qoidalari</p>
+            <ul className="mt-3 space-y-2 text-sm text-ink-soft">
+              <li>• Hurmat bilan muloqot: haqorat va ta'qib taqiqlanadi.</li>
+              <li>• Telefon, manzil va hujjatlarni ommaga joylamang.</li>
+              <li>• Tuzatilmagan zaiflik, real IP, parol va tokenlarni oshkor qilmang.</li>
+              <li>• Spam, reklama va pul so'rash taqiqlanadi.</li>
+              <li>• 18 yoshgacha bo'lganlarga shaxsiy uchrashuv taklif qilish taqiqlanadi.</li>
+              <li>• Qoidabuzarlik ko'rsangiz, postdagi “Shikoyat” tugmasini bosing.</li>
+            </ul></Card>
         </aside>
       </div>
     </>

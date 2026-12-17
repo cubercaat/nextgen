@@ -1,7 +1,7 @@
 import "server-only";
 import { XMLParser } from "fast-xml-parser";
 
-export type NewsCategory = "ai" | "tech" | "uz" | "world";
+export type NewsCategory = "ai" | "tech" | "uz" | "security" | "world";
 export interface NewsItem { id: string; title: string; url: string; source: string; category: NewsCategory; published: string | null; summary: string | null }
 
 /** Publisher RSS feeds. We show only headline, a short excerpt and a link back to the original article. */
@@ -15,7 +15,8 @@ const FEEDS: { source: string; url: string; category: NewsCategory }[] = [
   { source: "Kun.uz", url: "https://kun.uz/news/rss", category: "uz" },
   { source: "Gazeta.uz", url: "https://www.gazeta.uz/uz/rss/", category: "uz" },
   { source: "Daryo.uz", url: "https://daryo.uz/feed/", category: "uz" },
-  { source: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", category: "world" },
+  { source: "The Hacker News", url: "https://feeds.feedburner.com/TheHackersNews", category: "security" },
+  { source: "BleepingComputer", url: "https://www.bleepingcomputer.com/feed/", category: "security" },
   { source: "BBC O'zbek", url: "https://feeds.bbci.co.uk/uzbek/rss.xml", category: "world" },
 ];
 

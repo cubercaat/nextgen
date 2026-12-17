@@ -5,7 +5,7 @@ import { Button } from "@/components/ui";
 import { useActionToast } from "@/components/ui/toast";
 import { reportContent } from "./actions";
 
-const REASONS = [["spam", "Spam"], ["harassment", "Haqorat yoki ta'qib"], ["fraud", "Firibgarlik"], ["inappropriate", "Nomaqbul kontent"], ["misinformation", "Noto'g'ri ma'lumot"], ["other", "Boshqa"]];
+const REASONS = [["spam", "Spam"], ["harassment", "Haqorat yoki ta'qib"], ["fraud", "Firibgarlik"], ["inappropriate", "Nomaqbul kontent"], ["misinformation", "Noto'g'ri ma'lumot"], ["security_disclosure", "Zaiflik oshkor qilingan"], ["other", "Boshqa"]];
 
 export function ReportButton({ targetType, targetId }: { targetType: "post" | "comment" | "idea" | "opportunity" | "user" | "message" | "submission" | "research" | "dataset" | "publication" | "feed_post" | "feed_comment"; targetId: string }) {
   const [open, setOpen] = React.useState(false);

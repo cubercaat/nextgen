@@ -27,6 +27,8 @@ export async function toggleStar(targetType: "user" | "post" | "project", target
     if (on) {
       const { error } = await supabase.from("stars").insert({ giver_id: userId, target_type: targetType, target_id: targetId, owner_id: userId });
       if (error?.message.includes("yourself")) return { ok: false, error: "O'zingizga yulduz bera olmaysiz" };
+      if (error?.message.includes("too new")) return { ok: false, error: "Yulduz berish ro'yxatdan o'tgandan 24 soat keyin ochiladi" };
+      if (error?.message.includes("daily limit")) return { ok: false, error: "Bugungi limit tugadi: kuniga 30 ta yulduz" };
       if (error && error.code !== "23505") return { ok: false, error: "Yulduz berib bo'lmadi" };
     } else {
       const { error } = await supabase.from("stars").delete().eq("giver_id", userId).eq("target_type", targetType).eq("target_id", targetId);

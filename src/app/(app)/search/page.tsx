@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { BookOpen, Compass, FlaskConical, Lightbulb, MessageSquare, Search, Trophy } from "lucide-react";
+import { BookOpen, Compass, FlaskConical, Lightbulb, MessageSquare, Search, Trophy, Users } from "lucide-react";
 import { Card, EmptyState, PageHeader } from "@/components/ui";
 import { requireViewer } from "@/lib/session";
 import { listOpportunities } from "@/lib/data/opportunities";
 import { listChallenges, listIdeas } from "@/lib/data/modules";
 import { listPublications, listResearch } from "@/lib/data/openlab";
-import { listPosts } from "@/lib/data/social";
+import { listFeed, searchPeople } from "@/lib/data/people";
 
 export const metadata = { title: "Qidiruv" };
 export default async function Page({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
@@ -14,14 +14,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   if (!q) return <><PageHeader title="Qidiruv" /><EmptyState icon={<Search />} title="Qidiruv so'zini kiriting" body="Yuqoridagi qidiruv maydonidan foydalaning." /></>;
   const lc = q.toLowerCase();
   const [opps, chs, ideas, research, pubs, posts] = await Promise.all([
-    listOpportunities({ q, includeExpired: true }, profile), listChallenges({ q }), listIdeas({ q }), listResearch({ q }), listPublications({ q }), listPosts()]);
+    listOpportunities({ q, includeExpired: true }, profile), listChallenges({ q }), listIdeas({ q }), listResearch({ q }), listPublications({ q }), listFeed({ mode: "all" }, profile.id)]);
+  const people = await searchPeople(q, profile.id, 12);
   const groups = [
+    { icon: Users, title: "Odamlar", items: people.map((p) => ({ href: `/u/${p.id}`, t: p.full_name, s: p.headline ?? "" })) },
     { icon: Compass, title: "Imkoniyatlar", items: opps.map((o) => ({ href: `/opportunities/${o.slug}`, t: o.title, s: o.organization_name })) },
-    { icon: Trophy, title: "PROOFIT topshiriqlari", items: chs.map((c) => ({ href: `/proofit/${c.slug}`, t: c.title, s: c.skill_category })) },
+    { icon: Trophy, title: "Topshiriqlar", items: chs.map((c) => ({ href: `/proofit/${c.slug}`, t: c.title, s: c.skill_category })) },
     { icon: Lightbulb, title: "G'oya va loyihalar", items: ideas.map((i) => ({ href: `/ideas/${i.id}`, t: i.title, s: i.category })) },
     { icon: FlaskConical, title: "Tadqiqotlar", items: research.map((r) => ({ href: `/openlab/projects/${r.slug}`, t: r.title, s: r.owner_name })) },
     { icon: BookOpen, title: "Nashrlar", items: pubs.map((p) => ({ href: `/openlab/publications/${p.slug}`, t: p.title, s: p.authors.join(", ") })) },
-    { icon: MessageSquare, title: "Hamjamiyat", items: posts.filter((p) => (p.title + p.body).toLowerCase().includes(lc)).map((p) => ({ href: "/community", t: p.title, s: p.topic })) },
+    { icon: MessageSquare, title: "Lenta", items: posts.filter((p) => p.body.toLowerCase().includes(lc)).map((p) => ({ href: `/feed?post=${p.id}`, t: p.body.slice(0, 90), s: p.author.full_name })) },
   ].filter((g) => g.items.length);
   const total = groups.reduce((n, g) => n + g.items.length, 0);
   return (

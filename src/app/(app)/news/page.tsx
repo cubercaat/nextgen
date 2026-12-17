@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
 
 export const metadata = { title: "Yangiliklar" };
 export const revalidate = 1800;
-const TABS: [NewsCategory | "", string][] = [["", "Hammasi"], ["ai", "Sun'iy intellekt"], ["tech", "Texnologiya"], ["uz", "O'zbekiston"], ["world", "Dunyo"]];
+const TABS: [NewsCategory | "", string][] = [["", "Hammasi"], ["ai", "Sun'iy intellekt"], ["tech", "Texnologiya"], ["security", "Kiberxavfsizlik"], ["uz", "O'zbekiston"], ["world", "Dunyo"]];
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ c?: string }> }) {
   const { c } = await searchParams;
-  const cat = (["ai", "tech", "uz", "world"].includes(c ?? "") ? c : undefined) as NewsCategory | undefined;
+  const cat = (["ai", "tech", "security", "uz", "world"].includes(c ?? "") ? c : undefined) as NewsCategory | undefined;
   const items = await getNews(cat, 60);
   return (
     <>

@@ -8,11 +8,11 @@ import { LinkButton } from "@/components/ui";
 import { getDict } from "@/lib/i18n/server";
 
 const MODULES = [
-  { icon: Compass, name: "Opportunities", title: "Imkoniyatlarni toping", body: "Stipendiya, grant, amaliyot, xakaton va kurslar — tasdiqlangan manbalar, muddat eslatmalari va ariza kuzatuvi bilan.", href: "#opportunities" },
-  { icon: Trophy, name: "PROOFIT", title: "Ko'nikmani isbotlang", body: "Sertifikat emas — amaliy topshiriqlar. Mezonlar ochiq, mentor bahosi shaffof, natijalar portfolioga tushadi.", href: "#proofit" },
-  { icon: Map, name: "FUTUREMAP", title: "Yo'lingizni chizing", body: "Maqsadingizga qarab bosqichma-bosqich yo'l xaritasi: bepul resurslar, amaliyot va mos imkoniyatlar.", href: "#futuremap" },
-  { icon: Lightbulb, name: "IDEA FACTORY", title: "G'oyani loyihaga aylantiring", body: "G'oyani e'lon qiling, jamoa yig'ing, vazifalar va bosqichlar bilan haqiqiy loyiha quring.", href: "#ideas" },
-  { icon: FlaskConical, name: "OPENLAB", title: "Ochiq tadqiqot qiling", body: "Tadqiqot jamoalari, ochiq ma'lumotlar, xarita, vizualizatsiya va mentor ko'rigi — ilm faqat laboratoriyada emas.", href: "#openlab" },
+  { icon: Compass, name: "Imkoniyatlar", title: "Imkoniyatlarni toping", body: "Stipendiya, grant, amaliyot, xakaton va kurslar — tasdiqlangan manbalar, muddat eslatmalari va ariza kuzatuvi bilan.", href: "#opportunities" },
+  { icon: Trophy, name: "Topshiriqlar · PROOFIT", title: "Ko'nikmani isbotlang", body: "Sertifikat emas — amaliy topshiriqlar. Mezonlar ochiq, mentor bahosi shaffof, natijalar portfolioga tushadi.", href: "#proofit" },
+  { icon: Map, name: "Yo'l xaritasi · FUTUREMAP", title: "Yo'lingizni chizing", body: "Maqsadingizga qarab bosqichma-bosqich yo'l xaritasi: bepul resurslar, amaliyot va mos imkoniyatlar.", href: "#futuremap" },
+  { icon: Lightbulb, name: "G'oyalar va jamoa", title: "G'oyani loyihaga aylantiring", body: "G'oyani e'lon qiling, jamoa yig'ing, vazifalar va bosqichlar bilan haqiqiy loyiha quring.", href: "#ideas" },
+  { icon: FlaskConical, name: "Tadqiqot · beta", title: "Ochiq tadqiqot qiling", body: "Tadqiqot jamoalari, ochiq ma'lumotlar, xarita, vizualizatsiya va mentor ko'rigi — ilm faqat laboratoriyada emas.", href: "#openlab" },
 ];
 
 const FAQ = [
@@ -90,12 +90,11 @@ export default async function Landing() {
               <p className="mt-2 text-[15px] text-ink-muted">{m.body}</p>
               {i === 0 && (
                 <div className="mt-8 space-y-2 lg:mt-auto">
-                  {["Stipendiyalar", "Amaliyotlar", "Xakatonlar", "Grantlar", "Bepul kurslar"].map((x, j) => (
+                  {["Stipendiyalar", "Amaliyotlar", "Xakatonlar", "Grantlar", "Bepul kurslar"].map((x) => (
                     <div key={x} className="flex items-center justify-between rounded-xl bg-canvas px-4 py-3 text-sm">
-                      <span className="font-medium">{x}</span><span className="text-ink-faint">{[12, 8, 5, 9, 21][j]} ta yangi</span>
+                      <span className="font-medium">{x}</span><ArrowRight className="h-3.5 w-3.5 text-ink-faint" />
                     </div>
                   ))}
-                  <p className="pt-1 text-[11px] text-ink-faint">Raqamlar — namunaviy</p>
                 </div>
               )}
               <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 opacity-0 transition group-hover:opacity-100">Batafsil<ArrowRight className="h-3.5 w-3.5" /></span>
@@ -122,7 +121,7 @@ export default async function Landing() {
 
       {/* 6–10. Module previews */}
       <section className="mx-auto max-w-7xl space-y-24 px-5 py-24 sm:px-8">
-        <Preview id="opportunities" eyebrow="Opportunities" title="Faqat ishonchli imkoniyatlar" body="Har bir e'londa rasmiy havola, talablar, kerakli hujjatlar va muddat. Tasdiqlanmagan va muddati o'tgan e'lonlar aniq belgilanadi. Arizani kuzatish — shaxsiy rejangiz uchun; ariza esa tashkilotning rasmiy saytida topshiriladi."
+        <Preview id="opportunities" eyebrow="Imkoniyatlar" title="Faqat ishonchli imkoniyatlar" body="Har bir e'londa rasmiy havola, talablar, kerakli hujjatlar va muddat. Tasdiqlanmagan va muddati o'tgan e'lonlar aniq belgilanadi. Arizani kuzatish — shaxsiy rejangiz uchun; ariza esa tashkilotning rasmiy saytida topshiriladi."
           points={["Siz uchun tavsiya — sababi bilan", "Muddat eslatmalari", "8 bosqichli ariza kuzatuvi"]}>
           <div className="space-y-3">
             {[["Kelajak dasturchilari stipendiyasi", "Stipendiya", "5 kun qoldi", true], ["Frontend — yozgi amaliyot", "Amaliyot", "12 kun", false], ["Orol iqlim xakatoni", "Xakaton", "9 kun", false]].map(([a, b, c, hot]) => (
@@ -135,7 +134,7 @@ export default async function Landing() {
             ))}
           </div>
         </Preview>
-        <Preview id="proofit" eyebrow="PROOFIT" title="Portfolio o'zi yig'iladi" body="Amaliy topshiriqni bajaring — natija, havolalar va mentor izohi portfolioga avtomatik tushadi. Har bir mezon va uning og'irligi oldindan ochiq." reverse
+        <Preview id="proofit" eyebrow="Topshiriqlar · PROOFIT" title="Portfolio o'zi yig'iladi" body="Amaliy topshiriqni bajaring — natija, havolalar va mentor izohi portfolioga avtomatik tushadi. Har bir mezon va uning og'irligi oldindan ochiq." reverse
           points={["Boshlang'ich → Yuqori daraja", "Ochiq baholash mezonlari", "Ommaviy portfolio havolasi"]}>
           <div className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-line">
             <div className="flex items-center justify-between"><p className="font-semibold">Responsiv landing sahifa</p><span className="rounded-md bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-700">Mentor bahosi</span></div>
@@ -146,7 +145,7 @@ export default async function Landing() {
             <p className="mt-5 border-t border-line pt-4 text-2xl font-semibold">86<span className="text-base text-ink-faint">/100</span></p>
           </div>
         </Preview>
-        <Preview id="futuremap" eyebrow="FUTUREMAP" title="Har bir maqsadga — aniq yo'l" body="Maqsadingiz va boshlang'ich darajangiz asosida bosqichlar, bepul resurslar, amaliy topshiriqlar va mos imkoniyatlar. AI kaliti bo'lmasa — ochiq qoidalar asosidagi generator ishlaydi."
+        <Preview id="futuremap" eyebrow="Yo'l xaritasi · FUTUREMAP" title="Har bir maqsadga — aniq yo'l" body="Maqsadingiz va boshlang'ich darajangiz asosida bosqichlar, bepul resurslar, amaliy topshiriqlar va mos imkoniyatlar. AI kaliti bo'lmasa — ochiq qoidalar asosidagi generator ishlaydi."
           points={["Interaktiv bosqichlar", "Progress va yutuqlar", "PROOFIT va OPENLAB bilan bog'liq"]}>
           <div className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-line">
             <div className="flex items-center">
@@ -164,7 +163,7 @@ export default async function Landing() {
               <div className="mt-3 h-2 rounded-full bg-white"><div className="h-2 w-[45%] rounded-full bg-brand-600" /></div></div>
           </div>
         </Preview>
-        <Preview id="ideas" eyebrow="IDEA FACTORY" title="G'oyalar yig'ilmaydi — quriladi" body="Muammo va yechimni e'lon qiling, kerakli rollarni belgilang, arizalarni qabul qiling va jamoa bilan vazifalar taxtasida ishlang." reverse
+        <Preview id="ideas" eyebrow="G'oyalar va jamoa" title="G'oyalar yig'ilmaydi — quriladi" body="Muammo va yechimni e'lon qiling, kerakli rollarni belgilang, arizalarni qabul qiling va jamoa bilan vazifalar taxtasida ishlang." reverse
           points={["7 bosqich: G'oya → Ishga tushgan", "Jamoa arizalari", "Vazifalar taxtasi va bosqichlar"]}>
           <div className="grid grid-cols-3 gap-3">
             {[["Qilinadi", ["Narxlash gipotezasi", "Repetitor kartasi"]], ["Jarayonda", ["Ro'yxatdan o'tish"]], ["Bajarildi", ["Intervyu xulosasi"]]].map(([c, items]) => (
@@ -173,7 +172,7 @@ export default async function Landing() {
             ))}
           </div>
         </Preview>
-        <Preview id="openlab" eyebrow="OPENLAB" title="Ilm faqat laboratoriyada emas" body="Tadqiqot jamoalariga qo'shiling, ochiq ma'lumotlar bilan ishlang, O'zbekiston xaritasida loyihalarni kuzating va natijalarni mentor ko'rigi bilan nashr qiling. Manba va litsenziya har doim ko'rsatiladi."
+        <Preview id="openlab" eyebrow="Tadqiqot · beta" title="Ilm faqat laboratoriyada emas" body="Tadqiqot jamoalariga qo'shiling, ochiq ma'lumotlar bilan ishlang, O'zbekiston xaritasida loyihalarni kuzating va natijalarni mentor ko'rigi bilan nashr qiling. Manba va litsenziya har doim ko'rsatiladi."
           points={["Open Data markazi", "Vizualizatsiya laboratoriyasi", "Tadqiqot daftari va nashrlar"]}>
           <div className="relative overflow-hidden rounded-2xl bg-white p-5 shadow-card ring-1 ring-line">
             <div className="lab-grid absolute inset-0 opacity-60" />
@@ -236,7 +235,7 @@ export default async function Landing() {
       {/* 15. Footer */}
       <footer className="border-t border-line">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div><Logo /><p className="mt-4 max-w-xs text-sm text-ink-muted">One platform. Unlimited possibilities. O'zbekiston yoshlari uchun ochiq rivojlanish ekotizimi.</p></div>
+          <div><Logo /><p className="mt-4 max-w-xs text-sm text-ink-muted">Kelajaging uchun barcha imkoniyatlar — bitta platformada. O'zbekiston yoshlari uchun ochiq rivojlanish ekotizimi.</p></div>
           {[["Modullar", [["Imkoniyatlar", "/opportunities"], ["PROOFIT", "/proofit"], ["FUTUREMAP", "/futuremap"], ["IDEA FACTORY", "/ideas"], ["OPENLAB", "/openlab"]]],
             ["Hamkorlar", [["Hamkorlar portali", "/partners"], ["Imkoniyat yuborish", "/opportunities/submit"]]],
             ["Yordam", [["Yordam markazi", "/help"], ["Hamjamiyat qoidalari", "/help#guidelines"], ["Maxfiylik", "/help#privacy"]]]].map(([h, ls]) => (
@@ -274,14 +273,14 @@ function HeroPreview() {
         <div className="flex">
           <div className="hidden w-52 shrink-0 border-r border-line p-4 md:block">
             <div className="mb-6 flex items-center gap-2"><span className="h-6 w-6 rounded-lg bg-brand-600" /><span className="text-sm font-bold">NEXTGEN</span></div>
-            {[[LayoutGrid, "Bosh sahifa", true], [Compass, "Imkoniyatlar"], [Trophy, "PROOFIT"], [Map, "FUTUREMAP"], [Lightbulb, "IDEA FACTORY"], [FlaskConical, "OPENLAB"], [Users, "Hamjamiyat"]].map(([I, l, a]) => {
+            {[[LayoutGrid, "Bosh sahifa", true], [Compass, "Imkoniyatlar"], [Users, "Lenta"], [Users, "Odamlar"], [Map, "Yo'l xaritasi"], [Trophy, "Topshiriqlar"]].map(([I, l, a]) => {
               const Icon = I as typeof Map;
               return <div key={l as string} className={`mb-1 flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] ${a ? "bg-brand-50 font-medium text-brand-800" : "text-ink-muted"}`}><Icon className="h-4 w-4" />{l as string}</div>;
             })}
           </div>
           <div className="min-w-0 flex-1 bg-canvas/60 p-4 sm:p-6">
             <div className="flex items-center justify-between gap-3">
-              <div><p className="text-lg font-semibold">Xayrli tong, Dilnoza</p><p className="text-xs text-ink-muted">Keyingi imkoniyatingiz shu yerdan boshlanadi.</p></div>
+              <div><p className="text-lg font-semibold">Xayrli tong 👋</p><p className="text-xs text-ink-muted">Keyingi imkoniyatingiz shu yerdan boshlanadi.</p></div>
               <div className="hidden items-center gap-2 sm:flex"><div className="flex h-9 w-56 items-center gap-2 rounded-lg border border-line bg-white px-3 text-xs text-ink-faint"><Search className="h-3.5 w-3.5" />Qidirish…</div>
                 <span className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white"><Bell className="h-4 w-4 text-ink-muted" /></span></div>
             </div>
@@ -309,7 +308,7 @@ function HeroPreview() {
         </div>
       </div>
       <div className="relative mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-ink-faint">
-        <span className="inline-flex items-center gap-1.5"><Globe2 className="h-3.5 w-3.5" />O'zbek · Русский · English</span>
+        <span className="inline-flex items-center gap-1.5"><Globe2 className="h-3.5 w-3.5" />O'zbek tilida</span>
         <span className="inline-flex items-center gap-1.5"><BarChart3 className="h-3.5 w-3.5" />Ochiq baholash</span>
         <span className="inline-flex items-center gap-1.5"><Circle className="h-2 w-2 fill-brand-500 text-brand-500" />Ko'rinish — interfeys namunasi</span>
       </div>

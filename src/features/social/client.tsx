@@ -66,6 +66,12 @@ export function PostComposer({ name, avatar }: { name: string; avatar: string | 
             <FieldError name="body" />
           </div>
         </div>
+        {kind === "finding" && (
+          <div className="rounded-xl bg-amber-50 px-3 py-2.5 text-[13px] leading-relaxed text-amber-900 ring-1 ring-inset ring-amber-200">
+            <b>Xavfsiz ulashing.</b> Tuzatilmagan zaiflik, real sayt yoki IP manzil, parol, token va shaxsiy ma'lumotlarni yozmang.
+            Avval tizim egasiga xabar bering va tuzatilgandan keyin ulashing. CTF, o'z labingiz yoki ommaviy CVE haqida yozish mumkin.
+          </div>
+        )}
         {showLink && <><input name="link_url" className="input h-10 text-sm" placeholder="https://" /><FieldError name="link_url" /></>}
         <input type="hidden" name="kind" value={kind} />
         <div className="flex flex-wrap gap-1.5 border-t border-line pt-3">

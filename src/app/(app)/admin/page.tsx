@@ -8,7 +8,7 @@ import { cn, safeUrl, timeAgo } from "@/lib/utils";
 
 export const metadata = { title: "Admin panel" };
 const TABS = [["overview", "Umumiy"], ["opportunities", "Imkoniyatlar"], ["reviews", "PROOFIT ko'rik"], ["reports", "Shikoyatlar"], ["openlab", "OPENLAB"], ["partners", "Hamkorlar"], ["users", "Foydalanuvchilar"]];
-const REASON: Record<string, string> = { spam: "Spam", harassment: "Haqorat", fraud: "Firibgarlik", inappropriate: "Nomaqbul", misinformation: "Noto'g'ri ma'lumot", other: "Boshqa" };
+const REASON: Record<string, string> = { spam: "Spam", harassment: "Haqorat", fraud: "Firibgarlik", inappropriate: "Nomaqbul", misinformation: "Noto'g'ri ma'lumot", security_disclosure: "Zaiflik oshkor qilingan", other: "Boshqa" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
   const tab = (await searchParams).tab ?? "overview";

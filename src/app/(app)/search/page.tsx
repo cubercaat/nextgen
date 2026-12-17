@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   const groups = [
     { icon: Users, title: "Odamlar", items: people.map((p) => ({ href: `/u/${p.id}`, t: p.full_name, s: p.headline ?? "" })) },
     { icon: Compass, title: "Imkoniyatlar", items: opps.map((o) => ({ href: `/opportunities/${o.slug}`, t: o.title, s: o.organization_name })) },
-    { icon: Trophy, title: "Topshiriqlar", items: chs.map((c) => ({ href: `/proofit/${c.slug}`, t: c.title, s: c.skill_category })) },
+    { icon: Trophy, title: "PROOFIT topshiriqlari", items: chs.map((c) => ({ href: `/proofit/${c.slug}`, t: c.title, s: c.skill_category })) },
     { icon: Lightbulb, title: "G'oya va loyihalar", items: ideas.map((i) => ({ href: `/ideas/${i.id}`, t: i.title, s: i.category })) },
     { icon: FlaskConical, title: "Tadqiqotlar", items: research.map((r) => ({ href: `/openlab/projects/${r.slug}`, t: r.title, s: r.owner_name })) },
     { icon: BookOpen, title: "Nashrlar", items: pubs.map((p) => ({ href: `/openlab/publications/${p.slug}`, t: p.title, s: p.authors.join(", ") })) },

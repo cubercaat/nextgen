@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas text-ink antialiased; font-feature-settings: "cv11", "ss01"; }
+  ::selection { @apply bg-brand-100 text-brand-800; }
+  *:focus-visible { @apply outline-none ring-2 ring-brand-500/50 ring-offset-2 ring-offset-white; }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-white shadow-card; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-faint; }
+  .input { @apply h-11 w-full rounded-xl border border-line bg-white px-3.5 text-[15px] text-ink placeholder:text-ink-faint transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 disabled:bg-canvas; }
+  .textarea { @apply w-full rounded-xl border border-line bg-white px-3.5 py-3 text-[15px] text-ink placeholder:text-ink-faint transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10; }
+  .chip { @apply inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-medium text-ink-soft transition hover:border-line-strong; }
+  .chip-active { @apply border-brand-600 bg-brand-600 text-white hover:border-brand-700; }
+  .grid-bg { background-image: linear-gradient(#E8EBEF 1px, transparent 1px), linear-gradient(90deg, #E8EBEF 1px, transparent 1px); background-size: 32px 32px; }
+  .lab-grid { background-image: radial-gradient(#D0D5DD 1px, transparent 1px); background-size: 18px 18px; }
+}
+
+.leaflet-container { font-family: inherit; border-radius: 16px; }
+.leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 20px 48px -16px rgba(16,24,40,.25); }
+.leaflet-popup-content { margin: 14px 16px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

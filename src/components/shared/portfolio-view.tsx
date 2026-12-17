@@ -83,7 +83,7 @@ function Metric({ label, value, icon }: { label: string; value: React.ReactNode;
   );
 }
 
-export function ProjectCard({ x, manage }: { x: PortfolioProject; manage?: React.ReactNode }) {
+export function ProjectCard({ x, manage, star }: { x: PortfolioProject; manage?: React.ReactNode; star?: React.ReactNode }) {
   const color = (x.language && LANG_COLORS[x.language]) || "#087F67";
   const main = x.homepage_url || x.repo_url || x.evidence;
   return (
@@ -123,11 +123,12 @@ export function ProjectCard({ x, manage }: { x: PortfolioProject; manage?: React
           {x.source !== "github" && <span>{SOURCE[x.source]}</span>}
           {x.updated_at && <span className="ml-auto">{ago(x.updated_at)}</span>}
         </div>
-        {(x.repo_url || x.homepage_url || x.evidence) && (
-          <div className="mt-4 flex gap-2 border-t border-line pt-4">
+        {(x.repo_url || x.homepage_url || x.evidence || star || x.ng_stars > 0) && (
+          <div className="mt-4 flex items-center gap-2 border-t border-line pt-4">
             {x.homepage_url && <a href={x.homepage_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-ink px-3 text-xs font-semibold text-white hover:bg-ink/85">Demo<ArrowUpRight className="h-3.5 w-3.5" /></a>}
             {x.repo_url && <a href={x.repo_url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-xs font-semibold text-ink-soft hover:border-ink/20"><GithubIcon className="h-3.5 w-3.5" />Kod</a>}
             {!x.homepage_url && !x.repo_url && main && <a href={main} target={main.startsWith("/") ? undefined : "_blank"} rel="noopener noreferrer nofollow" className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-3 text-xs font-semibold text-ink-soft hover:border-ink/20">Ko'rish<ArrowUpRight className="h-3.5 w-3.5" /></a>}
+            <div className="ml-auto">{star ?? (x.ng_stars > 0 && <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-600" title="NEXTGEN yulduzlari"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />{x.ng_stars}</span>)}</div>
           </div>
         )}
       </div>
@@ -135,8 +136,8 @@ export function ProjectCard({ x, manage }: { x: PortfolioProject; manage?: React
   );
 }
 
-export function PortfolioDetails({ p, projectsSlot, manage }: {
-  p: PortfolioView; projectsSlot?: React.ReactNode; manage?: (x: PortfolioProject) => React.ReactNode;
+export function PortfolioDetails({ p, projectsSlot, manage, star }: {
+  p: PortfolioView; projectsSlot?: React.ReactNode; manage?: (x: PortfolioProject) => React.ReactNode; star?: (x: PortfolioProject) => React.ReactNode;
 }) {
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-[300px_1fr]">
@@ -156,7 +157,7 @@ export function PortfolioDetails({ p, projectsSlot, manage }: {
       <div>
         <div className="mb-4 flex items-end justify-between gap-3"><h2 className="text-lg font-semibold">Loyihalar</h2>{projectsSlot}</div>
         {p.projects.length ? (
-          <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">{p.projects.map((x, i) => <ProjectCard key={x.id ?? `${x.source}-${i}`} x={x} manage={x.id && manage ? manage(x) : undefined} />)}</div>
+          <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">{p.projects.map((x, i) => <ProjectCard key={x.id ?? `${x.source}-${i}`} x={x} manage={x.id && manage ? manage(x) : undefined} star={x.id && star ? star(x) : undefined} />)}</div>
         ) : (
           <div className={cn("rounded-2xl border border-dashed border-line-strong bg-white/60 px-6 py-14 text-center")}>
             <p className="font-medium">Hali loyiha yo'q</p>

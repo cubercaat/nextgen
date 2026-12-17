@@ -30,6 +30,7 @@ export async function completeOnboarding(input: OnboardingInput): Promise<Action
     const { error } = await supabase.from("profiles").update({
       full_name: d.full_name, age_range: d.age_range, city: d.city, education_level: d.education_level,
       interests: d.interests, languages: d.languages, experience_level: d.experience_level, onboarded: true,
+      discoverable: d.age_range !== "14-17",
     }).eq("id", userId);
     if (error) return { ok: false, error: "Profilni saqlab bo'lmadi" };
     await supabase.from("user_skills").delete().eq("user_id", userId);

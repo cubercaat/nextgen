@@ -4,7 +4,7 @@ import { z } from "zod";
 import { withUser, zodErrors } from "@/lib/actions";
 import type { ActionResult } from "@/types";
 
-const targets = ["post", "comment", "idea", "message", "user", "opportunity", "submission", "research", "dataset", "publication"] as const;
+const targets = ["post", "comment", "idea", "message", "user", "opportunity", "submission", "research", "dataset", "publication", "feed_post", "feed_comment"] as const;
 
 export async function reportContent(input: { targetType: (typeof targets)[number]; targetId: string; reason: string; details?: string }): Promise<ActionResult> {
   const p = z.object({

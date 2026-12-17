@@ -3,7 +3,7 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { updateSession } from "@/lib/supabase/middleware";
 
 const PROTECTED = ["/dashboard", "/opportunities", "/saved", "/proofit", "/futuremap", "/ideas", "/openlab",
-  "/community", "/portfolio", "/messages", "/notifications", "/settings", "/admin", "/onboarding", "/search", "/partners"];
+  "/community", "/portfolio", "/messages", "/notifications", "/settings", "/admin", "/onboarding", "/search", "/partners", "/feed", "/news", "/people", "/u"];
 const AUTH_PAGES = ["/login", "/signup"];
 
 export async function middleware(request: NextRequest) {

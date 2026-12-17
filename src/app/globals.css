@@ -29,3 +29,5 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .ng-tiles { filter: grayscale(0.85) brightness(1.04) contrast(0.92); }
 .grid > * { min-width: 0; }
+
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.35); } 100% { transform: scale(1); } }

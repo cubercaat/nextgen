@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutGrid, Compass, Trophy, Map, Lightbulb, FlaskConical, Users, FolderKanban, Bookmark, MessageSquare, Bell,
-  Settings, LifeBuoy, LogOut, ChevronsLeft, Search, ShieldCheck, Menu, X, Globe, ChevronDown,
+  Settings, LifeBuoy, LogOut, ChevronsLeft, Search, ShieldCheck, Menu, X, Globe, ChevronDown, Rss, Newspaper, UserSearch,
 } from "lucide-react";
 import { Logo, LogoMark } from "./logo";
 import { Avatar } from "@/components/ui";
@@ -29,7 +29,7 @@ export function AppShell({ children, profile, t, locale, unread, demo }: {
   React.useEffect(() => setSheet(false), [path]);
   const toggle = () => setCollapsed((c) => { try { localStorage.setItem("ng_sidebar", c ? "0" : "1"); } catch {} return !c; });
 
-  const main: Item[] = [{ href: "/dashboard", label: t.nav.overview, icon: LayoutGrid }];
+  const main: Item[] = [{ href: "/dashboard", label: t.nav.overview, icon: LayoutGrid }, { href: "/feed", label: "Lenta", icon: Rss }, { href: "/news", label: "Yangiliklar", icon: Newspaper }];
   const modules: Item[] = [
     { href: "/opportunities", label: t.nav.opportunities, icon: Compass },
     { href: "/proofit", label: t.nav.proofit, icon: Trophy },
@@ -38,6 +38,7 @@ export function AppShell({ children, profile, t, locale, unread, demo }: {
     { href: "/openlab", label: t.nav.openlab, icon: FlaskConical },
   ];
   const you: Item[] = [
+    { href: "/people", label: "Odamlar", icon: UserSearch },
     { href: "/community", label: t.nav.community, icon: Users },
     { href: "/portfolio", label: t.nav.portfolio, icon: FolderKanban },
     { href: "/saved", label: t.nav.saved, icon: Bookmark },
@@ -111,7 +112,7 @@ export function AppShell({ children, profile, t, locale, unread, demo }: {
 
       {/* Mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        {[main[0], modules[0], modules[1], modules[2]].map((i) => (
+        {[main[0], main[1], modules[0], modules[1]].map((i) => (
           <Link key={i.href} href={i.href} className={cn("flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium",
             active(i.href) ? "text-brand-700" : "text-ink-muted")}>
             <i.icon className="h-5 w-5" /><span className="max-w-[72px] truncate">{i.label}</span>
@@ -133,7 +134,8 @@ export function AppShell({ children, profile, t, locale, unread, demo }: {
               <button onClick={() => setSheet(false)} className="rounded-xl p-2 hover:bg-canvas" aria-label="Yopish"><X className="h-5 w-5" /></button>
             </div>
             <div className="grid grid-cols-1 gap-0.5">
-              <Section title={t.nav.sectionModules} items={modules.slice(3)} />
+              <Section title={t.nav.sectionMain} items={[main[2]]} />
+              <Section title={t.nav.sectionModules} items={modules.slice(2)} />
               <Section title={t.nav.sectionYou} items={[...you, { href: "/help", label: t.nav.help, icon: LifeBuoy }]} />
             </div>
             <form action={signOut} className="mt-3 border-t border-line pt-3">

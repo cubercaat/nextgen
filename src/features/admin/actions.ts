@@ -38,7 +38,7 @@ export async function resolveReport(reportId: string, outcome: "hide" | "dismiss
     const { data: r } = await ctx.supabase.from("reports").select("target_type, target_id").eq("id", reportId).single();
     if (!r) return { ok: false, error: "Topilmadi" };
     if (outcome === "hide") {
-      const table = { post: "community_posts", comment: "comments", research: "research_projects" }[r.target_type as string];
+      const table = { post: "community_posts", comment: "comments", research: "research_projects", feed_post: "feed_posts", feed_comment: "feed_comments" }[r.target_type as string];
       if (table) await ctx.supabase.from(table).update({ is_hidden: true }).eq("id", r.target_id);
       else if (r.target_type === "idea") await ctx.supabase.from("ideas").update({ status: "archived" }).eq("id", r.target_id);
       else if (r.target_type === "opportunity") await ctx.supabase.from("opportunities").update({ status: "archived" }).eq("id", r.target_id);

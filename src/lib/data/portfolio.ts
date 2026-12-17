@@ -20,6 +20,8 @@ export interface PortfolioProject {
   cover_url: string | null;
   featured: boolean;
   score: number | null;
+  ng_stars: number;
+  starred?: boolean;
   evidence: string | null;
   updated_at: string | null;
 }
@@ -56,6 +58,7 @@ const toProject = (x: Row, score: number | null = null): PortfolioProject => ({
   cover_url: (x.cover_url as string) ?? null,
   featured: !!x.featured,
   score,
+  ng_stars: (x.ng_stars as number) ?? 0,
   evidence: (x.evidence_url as string) ?? null,
   updated_at: (x.repo_updated_at as string) ?? (x.created_at as string) ?? null,
 });

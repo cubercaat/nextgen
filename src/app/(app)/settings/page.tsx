@@ -2,6 +2,7 @@ import { Card, CardHeader } from "@/components/ui";
 import { ActionForm, FieldError } from "@/components/shared/action-form";
 import { updateProfile } from "@/features/account/actions";
 import { DeleteAccount, PreferencesForm } from "@/features/account/settings-client";
+import { DiscoverableToggle } from "@/features/social/discoverable-toggle";
 import { requireViewer } from "@/lib/session";
 import { isDemoMode } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
@@ -38,7 +39,8 @@ export default async function Page() {
           </div>
         </ActionForm>
       </Card>
-      <Card id="notifications"><CardHeader title="Bildirishnomalar va maxfiylik" /><div className="p-3"><PreferencesForm initial={prefs} /></div></Card>
+      <Card id="notifications"><CardHeader title="Bildirishnomalar va maxfiylik" /><div className="p-3">
+        <DiscoverableToggle initial={(p as unknown as { discoverable?: boolean }).discoverable ?? true} /><PreferencesForm initial={prefs} /></div></Card>
       <Card className="border-rose-200"><CardHeader title="Hisobni o'chirish" /><div className="p-6 pt-4"><DeleteAccount /></div></Card>
     </div>
   );

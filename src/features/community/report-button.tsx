@@ -7,7 +7,7 @@ import { reportContent } from "./actions";
 
 const REASONS = [["spam", "Spam"], ["harassment", "Haqorat yoki ta'qib"], ["fraud", "Firibgarlik"], ["inappropriate", "Nomaqbul kontent"], ["misinformation", "Noto'g'ri ma'lumot"], ["other", "Boshqa"]];
 
-export function ReportButton({ targetType, targetId }: { targetType: "post" | "comment" | "idea" | "opportunity" | "user" | "message" | "submission" | "research" | "dataset" | "publication"; targetId: string }) {
+export function ReportButton({ targetType, targetId }: { targetType: "post" | "comment" | "idea" | "opportunity" | "user" | "message" | "submission" | "research" | "dataset" | "publication" | "feed_post" | "feed_comment"; targetId: string }) {
   const [open, setOpen] = React.useState(false);
   const [reason, setReason] = React.useState("");
   const [details, setDetails] = React.useState("");

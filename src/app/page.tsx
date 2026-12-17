@@ -236,9 +236,9 @@ export default async function Landing() {
       <footer className="border-t border-line">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div><Logo /><p className="mt-4 max-w-xs text-sm text-ink-muted">Kelajaging uchun barcha imkoniyatlar — bitta platformada. O'zbekiston yoshlari uchun ochiq rivojlanish ekotizimi.</p></div>
-          {[["Modullar", [["Imkoniyatlar", "/opportunities"], ["PROOFIT", "/proofit"], ["FUTUREMAP", "/futuremap"], ["IDEA FACTORY", "/ideas"], ["OPENLAB", "/openlab"]]],
+          {[["Modullar", [["Imkoniyatlar", "/opportunities"], ["Lenta", "/feed"], ["Odamlar", "/people"], ["Yo'l xaritasi", "/futuremap"], ["Topshiriqlar", "/proofit"]]],
             ["Hamkorlar", [["Hamkorlar portali", "/partners"], ["Imkoniyat yuborish", "/opportunities/submit"]]],
-            ["Yordam", [["Yordam markazi", "/help"], ["Hamjamiyat qoidalari", "/help#guidelines"], ["Maxfiylik", "/help#privacy"]]]].map(([h, ls]) => (
+            ["Yordam", [["Yordam markazi", "/help"], ["Lenta qoidalari", "/help#guidelines"], ["Maxfiylik", "/help#privacy"]]]].map(([h, ls]) => (
             <div key={h as string}><p className="text-sm font-semibold">{h as string}</p>
               <ul className="mt-3 space-y-2">{(ls as string[][]).map(([l, href]) => <li key={l}><Link href={href} className="text-sm text-ink-muted hover:text-ink">{l}</Link></li>)}</ul></div>
           ))}

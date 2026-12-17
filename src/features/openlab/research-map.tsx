@@ -32,8 +32,8 @@ export default function ResearchMap({ projects, datasetsByRegion }: { projects: 
     <div className="relative isolate overflow-hidden rounded-3xl border border-line bg-white">
       <div className="h-[calc(100dvh-260px)] min-h-[480px] w-full">
         <MapContainer center={[41.3, 64.6]} zoom={5.5} zoomSnap={0.5} scrollWheelZoom zoomControl={false} className="h-full w-full" minZoom={5} maxBounds={[[35, 52], [47, 76]]}>
-          <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> mualliflari &copy; <a href="https://carto.com/attributions">CARTO</a>'
-            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" />
+          <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> mualliflari'
+            url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={18} className="ng-tiles" />
           <FlyTo code={region} />
           <ZoomControl position="bottomright" />
           {byRegion.map((r) => (

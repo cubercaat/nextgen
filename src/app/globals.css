@@ -27,3 +27,5 @@
 .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 20px 48px -16px rgba(16,24,40,.25); }
 .leaflet-popup-content { margin: 14px 16px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.ng-tiles { filter: grayscale(0.85) brightness(1.04) contrast(0.92); }
+.grid > * { min-width: 0; }

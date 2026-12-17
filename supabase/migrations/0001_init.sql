@@ -875,17 +875,35 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
   ('covers', 'covers', true, 4194304, array['image/png','image/jpeg','image/webp'])
 on conflict (id) do nothing;
 
-create policy "avatar read" on storage.objects for select using (bucket_id = 'avatars');
-create policy "avatar write own" on storage.objects for insert with check (
+do $$ begin
+  create policy "avatar read" on storage.objects for select using (bucket_id = 'avatars');
+exception when others then raise notice 'storage policy skipped: %', sqlerrm;
+end $$;
+do $$ begin
+  create policy "avatar write own" on storage.objects for insert with check (
   bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
-create policy "avatar update own" on storage.objects for update using (
+exception when others then raise notice 'storage policy skipped: %', sqlerrm;
+end $$;
+do $$ begin
+  create policy "avatar update own" on storage.objects for update using (
   bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
-create policy "submissions own" on storage.objects for all using (
+exception when others then raise notice 'storage policy skipped: %', sqlerrm;
+end $$;
+do $$ begin
+  create policy "submissions own" on storage.objects for all using (
   bucket_id = 'submissions' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_staff()))
   with check (bucket_id = 'submissions' and (storage.foldername(name))[1] = auth.uid()::text);
-create policy "covers read" on storage.objects for select using (bucket_id = 'covers');
-create policy "covers write own" on storage.objects for insert with check (
+exception when others then raise notice 'storage policy skipped: %', sqlerrm;
+end $$;
+do $$ begin
+  create policy "covers read" on storage.objects for select using (bucket_id = 'covers');
+exception when others then raise notice 'storage policy skipped: %', sqlerrm;
+end $$;
+do $$ begin
+  create policy "covers write own" on storage.objects for insert with check (
   bucket_id = 'covers' and (storage.foldername(name))[1] = auth.uid()::text);
+exception when others then raise notice 'storage policy skipped: %', sqlerrm;
+end $$;
 
 -- ─────────────────────────────────────────────────────────────
 -- REFERENCE DATA

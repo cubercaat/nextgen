@@ -349,10 +349,16 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
     'text/csv','application/json','application/pdf',
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'])
 on conflict (id) do nothing;
-create policy "datasets upload own" on storage.objects for insert with check (
+do $$ begin
+  create policy "datasets upload own" on storage.objects for insert with check (
   bucket_id = 'datasets' and (storage.foldername(name))[1] = auth.uid()::text);
-create policy "datasets read own or staff" on storage.objects for select using (
+exception when others then raise notice 'storage policy skipped: %', sqlerrm;
+end $$;
+do $$ begin
+  create policy "datasets read own or staff" on storage.objects for select using (
   bucket_id = 'datasets' and ((storage.foldername(name))[1] = auth.uid()::text or public.is_staff()));
+exception when others then raise notice 'storage policy skipped: %', sqlerrm;
+end $$;
 
 -- Allow reporting OPENLAB content
 alter table public.reports drop constraint reports_target_type_check;

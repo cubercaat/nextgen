@@ -39,16 +39,23 @@ const OD_TYPE: [RegExp, LiveType][] = [
   [/scholarship/i, "scholarship"], [/grant|funding/i, "grant"], [/fellowship/i, "fellowship"], [/internship|traineeship/i, "internship"],
   [/competition|award|prize|challenge/i, "competition"], [/hackathon/i, "hackathon"], [/training|conference|workshop|course|summit|programme|program/i, "training"],
 ];
+const OD_FEEDS = ["https://opportunitydesk.org/feed/", "https://opportunitydesk.org/feed/?paged=2", "https://opportunitydesk.org/feed/?paged=3",
+  "https://opportunitydesk.org/category/scholarships/feed/", "https://opportunitydesk.org/category/grants/feed/", "https://opportunitydesk.org/category/competitions/feed/"];
+async function odFeed(url: string): Promise<Record<string, unknown>[]> {
+  try {
+    const r = await fetch(url, { headers: UA, next: { revalidate: 3600 }, signal: AbortSignal.timeout(7000) });
+    if (!r.ok) return [];
+    return ([] as Record<string, unknown>[]).concat(parser.parse(await r.text())?.rss?.channel?.item ?? []);
+  } catch { return []; }
+}
 async function opportunityDesk(): Promise<LiveOpp[]> {
   try {
-    const r = await fetch("https://opportunitydesk.org/feed/", { headers: UA, next: { revalidate: 3600 }, signal: AbortSignal.timeout(7000) });
-    if (!r.ok) return [];
-    const items = ([] as Record<string, unknown>[]).concat(parser.parse(await r.text())?.rss?.channel?.item ?? []);
-    return items.slice(0, 40).flatMap((it) => {
+    const items = (await Promise.all(OD_FEEDS.map(odFeed))).flat();
+    return items.slice(0, 120).flatMap((it) => {
       const url = httpsOnly(text(it.link).trim()); const title = clean(text(it.title), 180);
       if (!url || !title) return [];
       const cats = ([] as unknown[]).concat(it.category ?? []).map((c) => text(c)).filter(Boolean);
-      if (cats.some((c) => /^jobs?$/i.test(c))) return [];
+      if (cats.some((c) => /^jobs?$/i.test(c)) || /\bjobs?\b|hiring|vacancy/i.test(title)) return [];
       const hay = `${title} ${cats.join(" ")}`;
       const type = OD_TYPE.find(([re]) => re.test(cats.join(" ")))?.[1] ?? OD_TYPE.find(([re]) => re.test(title))?.[1] ?? "training";
       const body = text(it["content:encoded"]) || text(it.description);
@@ -73,12 +80,17 @@ async function devpost(): Promise<LiveOpp[]> {
       if (!url || !title) return [];
       const themes = ((h.themes as { name: string }[] | undefined) ?? []).map((t) => t.name);
       const period = String(h.submission_period_dates ?? "");
-      const end = period.split(" - ").pop() ?? ""; const endIso = iso(/\d{4}/.test(end) ? end : `${end}, ${new Date().getFullYear()}`);
+      const [startPart = "", endRaw = ""] = period.split(" - ");
+      const year = (period.match(/\d{4}/g) ?? []).pop() ?? String(new Date().getFullYear());
+      let end = endRaw || startPart;
+      if (/^\d/.test(end)) end = `${startPart.split(" ")[0]} ${end}`; // "Dec 02 - 17, 2026" → "Dec 17, 2026"
+      if (!/\d{4}/.test(end)) end = `${end}, ${year}`;
+      const endIso = iso(end);
       const loc = (h.displayed_location as { location?: string } | undefined)?.location ?? null;
       const prize = clean(String(h.prize_amount ?? ""), 40).replace(/\s/g, "");
       return [{ id: url, title, url, source: "Devpost", type: "hackathon" as const,
         summary: [period && `Topshirish: ${period}`, loc].filter(Boolean).join(" · ") || null, deadline: endIso, starts: null,
-        location: loc, prize: prize && prize !== "$0" ? `${prize} sovrin` : null, tags: themes.slice(0, 4),
+        location: loc, prize: prize && /[1-9]/.test(prize) ? `${prize} sovrin` : null, tags: themes.slice(0, 4),
         directions: matchDirections(`${title} ${themes.join(" ")}`).concat(themes.length ? [] : ["dev"]), published: null } satisfies LiveOpp];
     });
   } catch { return []; }

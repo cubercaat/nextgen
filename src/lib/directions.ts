@@ -14,7 +14,7 @@ export const DIRECTIONS: { key: Direction; label: string }[] = [
 ];
 
 export const RULES: Record<Direction, RegExp> = {
-  security: /cyber|secur|xavfsiz|pentest|ctf|hack(?!athon)|infosec|malware|forensic|soc\b|crta|oscp/i,
+  security: /cyber|security|xavfsiz|pentest|\bctf\b|infosec|malware|forensic|exploit|vulnerab|\bsoc\b|crta|oscp/i,
   ai: /\bai\b|a\.i\.|artificial|machine learning|\bml\b|deep learning|data|llm|neural|sun'iy|intellekt|nlp|computer vision|agent/i,
   dev: /develop|programm|software|code|coding|javascript|typescript|python|react|web|mobile|app\b|backend|frontend|dasturl|blockchain|open source|github/i,
   design: /design|figma|ui\b|ux\b|dizayn|creative|art\b|graphic|animation|game/i,

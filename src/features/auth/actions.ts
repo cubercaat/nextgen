@@ -10,7 +10,7 @@ export type AuthState = { error?: string; message?: string; fieldErrors?: Record
 const DEMO = { error: "Demo rejim: autentifikatsiya Supabase kalitlari kiritilgandan keyin ishlaydi. Hozircha demo profil bilan ko'rishingiz mumkin." };
 
 const email = z.string().trim().toLowerCase().email("Email noto'g'ri");
-const password = z.string().min(8, "Kamida 8 belgi").max(72).regex(/[A-Za-z]/, "Kamida bitta harf").regex(/\d/, "Kamida bitta raqam");
+const password = z.string().min(6, "Kamida 6 belgi").max(72);
 const safeNext = (n: unknown) => (typeof n === "string" && n.startsWith("/") && !n.startsWith("//") ? n : "/dashboard");
 
 export async function signIn(_: AuthState, fd: FormData): Promise<AuthState> {
@@ -21,7 +21,12 @@ export async function signIn(_: AuthState, fd: FormData): Promise<AuthState> {
   const { data: allowed } = await supabase.rpc("hit_rate_limit", { bucket: "login:" + parsed.data.email, max_hits: 8, window_seconds: 600 });
   if (allowed === false) return { error: "Juda ko'p urinish. 10 daqiqadan keyin qayta urinib ko'ring." };
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) return { error: error.message.includes("confirm") ? "Email hali tasdiqlanmagan. Pochtangizni tekshiring." : "Email yoki parol noto'g'ri." };
+  if (error) {
+    console.error("[login]", error.message);
+    if (/confirm/i.test(error.message)) return { error: "Email hali tasdiqlanmagan. Pochtangizdagi havolani bosing." };
+    if (/rate|limit/i.test(error.message)) return { error: "Juda ko'p urinish. Bir necha daqiqadan keyin qayta urinib ko'ring." };
+    return { error: "Email yoki parol noto'g'ri." };
+  }
   redirect(safeNext(fd.get("next")));
 }
 
@@ -30,18 +35,25 @@ export async function signUp(_: AuthState, fd: FormData): Promise<AuthState> {
   const parsed = z.object({
     full_name: z.string().trim().min(2, "Ismingizni kiriting").max(120),
     email, password,
-    terms: z.literal("on", { message: "Shartlarga rozilik kerak" }),
   }).safeParse(Object.fromEntries(fd));
   if (!parsed.success) return { fieldErrors: zodErrors(parsed.error.issues) };
   const supabase = await createClient();
-  const { data: allowed } = await supabase.rpc("hit_rate_limit", { bucket: "signup", max_hits: 5, window_seconds: 3600 });
-  if (allowed === false) return { error: "Juda ko'p urinish. Keyinroq qayta urinib ko'ring." };
+  // Supabase Auth applies its own per-IP signup rate limits.
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email, password: parsed.data.password,
     options: { data: { full_name: parsed.data.full_name }, emailRedirectTo: `${siteUrl()}/auth/callback?next=/onboarding` },
   });
-  if (error) return { error: error.message.includes("registered") ? "Bu email allaqachon ro'yxatdan o'tgan." : "Ro'yxatdan o'tib bo'lmadi. Qayta urinib ko'ring." };
+  if (error) {
+    console.error("[signup]", error.message);
+    if (/registered|exists/i.test(error.message)) return { error: "Bu email bilan hisob allaqachon bor. “Kirish” sahifasidan kiring." };
+    if (/rate|limit/i.test(error.message)) return { error: "Juda ko'p urinish. Bir necha daqiqadan keyin qayta urinib ko'ring." };
+    if (/password/i.test(error.message)) return { fieldErrors: { password: "Parol juda oddiy. Boshqa parol tanlang." } };
+    return { error: "Ro'yxatdan o'tib bo'lmadi. Qayta urinib ko'ring." };
+  }
   if (data.session) redirect("/onboarding");
+  // No session returned (e.g. email confirmation enabled): try signing in directly.
+  const { error: signInError } = await supabase.auth.signInWithPassword({ email: parsed.data.email, password: parsed.data.password });
+  if (!signInError) redirect("/onboarding");
   redirect(`/verify-email?email=${encodeURIComponent(parsed.data.email)}`);
 }
 

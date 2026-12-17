@@ -112,3 +112,14 @@ export async function deleteAccount(confirm: string): Promise<ActionResult> {
   if (r.ok) redirect("/?deleted=1");
   return r;
 }
+
+/** Lets a new user go straight to the dashboard; profile can be completed later in Settings. */
+export async function skipOnboarding(): Promise<ActionResult> {
+  const r = await withUser(async ({ supabase, userId }) => {
+    const { error } = await supabase.from("profiles").update({ onboarded: true }).eq("id", userId);
+    if (error) return { ok: false, error: "Saqlab bo'lmadi" };
+    return { ok: true };
+  });
+  if (r.ok) redirect("/dashboard");
+  return r;
+}

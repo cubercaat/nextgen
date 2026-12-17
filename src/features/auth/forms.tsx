@@ -71,13 +71,9 @@ export function SignupForm({ google }: { google: boolean }) {
         <Alert state={state} />
         <Field label="To'liq ism" htmlFor="full_name" error={state?.fieldErrors?.full_name}><input id="full_name" name="full_name" autoComplete="name" required className="input" /></Field>
         <Field label="Email" htmlFor="email" error={state?.fieldErrors?.email}><input id="email" name="email" type="email" autoComplete="email" required className="input" /></Field>
-        <Field label="Parol" htmlFor="password" error={state?.fieldErrors?.password} hint="Kamida 8 belgi, harf va raqam"><PasswordInput id="password" name="password" autoComplete="new-password" /></Field>
-        <label className="flex items-start gap-2.5 text-sm text-ink-muted">
-          <input type="checkbox" name="terms" className="mt-0.5 h-4 w-4 rounded accent-brand-600" />
-          <span><Link href="/help#terms" className="text-brand-700 underline">Foydalanish shartlari</Link> va <Link href="/help#privacy" className="text-brand-700 underline">maxfiylik siyosati</Link>ga roziman.</span>
-        </label>
-        {state?.fieldErrors?.terms && <p className="text-sm text-rose-600">{state.fieldErrors.terms}</p>}
+        <Field label="Parol" htmlFor="password" error={state?.fieldErrors?.password} hint="Kamida 6 belgi"><PasswordInput id="password" name="password" autoComplete="new-password" /></Field>
         <Button type="submit" className="w-full" loading={pending}>Hisob yaratish</Button>
+        <p className="text-center text-xs text-ink-faint">Ro'yxatdan o'tib, <Link href="/help#terms" className="underline">shartlar</Link> va <Link href="/help#privacy" className="underline">maxfiylik siyosati</Link>ga rozilik bildirasiz.</p>
       </form>
       <p className="mt-6 text-center text-sm text-ink-muted">Hisobingiz bormi? <Link href="/login" className="font-semibold text-brand-700 hover:underline">Kirish</Link></p>
     </div>

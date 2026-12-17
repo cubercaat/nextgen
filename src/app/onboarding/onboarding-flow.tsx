@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, Cpu, Briefcase, Palette, Atom, BookOpen, 
 import { Button, Field, Progress } from "@/components/ui";
 import { Logo } from "@/components/layout/logo";
 import { useActionToast } from "@/components/ui/toast";
-import { completeOnboarding, type OnboardingInput } from "@/features/account/actions";
+import { completeOnboarding, skipOnboarding, type OnboardingInput } from "@/features/account/actions";
 import { GOALS } from "@/lib/data/roadmap-templates";
 import { cn } from "@/lib/utils";
 
@@ -51,7 +51,9 @@ export function OnboardingFlow({ initialName, demo }: { initialName: string; dem
     <div className="min-h-dvh bg-canvas">
       <div className="mx-auto flex max-w-2xl flex-col px-5 py-6 sm:py-10">
         <div className="flex items-center justify-between"><Logo />
-          <span className="text-sm text-ink-muted">{step + 1} / {STEPS.length}</span></div>
+          <div className="flex items-center gap-3"><span className="text-sm text-ink-muted">{step + 1} / {STEPS.length}</span>
+            <button type="button" disabled={pending} onClick={() => start(async () => { const r = await skipOnboarding(); if (!r.ok) { show(r); if (r.demo) router.push("/dashboard"); } })}
+              className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-ink-muted hover:bg-white hover:text-ink">Keyinroq</button></div></div>
         <Progress value={((step + 1) / STEPS.length) * 100} className="mt-6 h-1.5" />
         {demo && <p className="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800">Demo rejim: javoblar saqlanmaydi, oxirida demo dashboard ochiladi.</p>}
 

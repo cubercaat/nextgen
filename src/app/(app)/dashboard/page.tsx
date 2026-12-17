@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { LiveStrip } from "@/features/opportunities/live-strip";
 import {
   ArrowRight, Bookmark, CheckCircle2, Compass, FlaskConical, Layers, Lightbulb, Map, Sparkles, Target, Trophy, Users, Circle,
 } from "lucide-react";
@@ -83,6 +85,11 @@ export default async function Dashboard() {
         <Stat label="Baholangan ishlar" value={evaluated.length} icon={<Trophy className="h-4 w-4" />} />
         <div className="col-span-2 lg:col-span-1"><Stat label={t.dashboard.statRoadmap} value={`${rp.pct}%`} icon={<Target className="h-4 w-4" />} hint={`${rp.done}/${rp.total} vazifa`} /></div>
       </section>
+
+      {/* Live opportunities for the user's field */}
+      <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-white ring-1 ring-line" />}>
+        <LiveStrip profile={p} limit={3} />
+      </Suspense>
 
       {/* Recommended */}
       <section>

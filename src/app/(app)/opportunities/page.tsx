@@ -3,6 +3,7 @@ import { Compass, Plus } from "lucide-react";
 import { EmptyState, LinkButton, PageHeader } from "@/components/ui";
 import { FilterBar } from "@/components/shared/filter-bar";
 import { OpportunityCard } from "@/features/opportunities/opportunity-card";
+import { LiveStrip } from "@/features/opportunities/live-strip";
 import { requireViewer } from "@/lib/session";
 import { getUserOpportunityState, listOpportunities, scoreOpportunity, type OppFilters } from "@/lib/data/opportunities";
 import { OPP_TYPES } from "@/lib/i18n/labels";
@@ -19,6 +20,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     <>
       <PageHeader title="Imkoniyatlar" subtitle="Stipendiyalar, grantlar, amaliyotlar, tanlovlar va boshqalar — sizga moslari birinchi."
         actions={<LinkButton href="/opportunities/submit" variant="secondary"><Plus className="h-4 w-4" />Imkoniyat yuborish</LinkButton>} />
+      <Suspense fallback={<div className="mb-8 h-40 animate-pulse rounded-2xl bg-white ring-1 ring-line" />}>
+        <LiveStrip profile={profile} />
+      </Suspense>
+      <h2 className="mb-3 text-lg font-semibold">NEXTGEN katalogi</h2>
       <Suspense>
         <FilterBar placeholder="Nom, tashkilot yoki teg bo'yicha qidiring"
           chips={{ name: "type", label: "Turi", options: OPP_TYPES.map((t) => ({ value: t.type, label: t.label })) }}

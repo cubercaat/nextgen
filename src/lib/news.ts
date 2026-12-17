@@ -20,14 +20,14 @@ const FEEDS: { source: string; url: string; category: NewsCategory }[] = [
   { source: "BBC O'zbek", url: "https://feeds.bbci.co.uk/uzbek/rss.xml", category: "world" },
 ];
 
-const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", textNodeName: "#text" });
-const text = (v: unknown): string => typeof v === "string" ? v : typeof v === "number" ? String(v) : v && typeof v === "object" && "#text" in v ? String((v as Record<string, unknown>)["#text"]) : "";
-const clean = (s: string, max: number) => {
+export const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", textNodeName: "#text" });
+export const text = (v: unknown): string => typeof v === "string" ? v : typeof v === "number" ? String(v) : v && typeof v === "object" && "#text" in v ? String((v as Record<string, unknown>)["#text"]) : "";
+export const clean = (s: string, max: number) => {
   const t = s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/\s+/g, " ").trim();
   return t.length > max ? t.slice(0, max - 1).trimEnd() + "…" : t;
 };
-const httpsOnly = (u: string) => { try { const x = new URL(u); return x.protocol === "https:" ? x.toString() : null; } catch { return null; } };
+export const httpsOnly = (u: string) => { try { const x = new URL(u); return x.protocol === "https:" ? x.toString() : null; } catch { return null; } };
 
 async function readFeed(f: (typeof FEEDS)[number]): Promise<NewsItem[]> {
   try {
